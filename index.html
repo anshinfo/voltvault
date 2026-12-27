@@ -1,49 +1,249 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VoltVault — Every resistor, board and cable in your lab — findable in seconds.</title><meta name="description" content="VoltVault: Every resistor, board and cable in your lab — findable in seconds. Built for electronics labs & repair shops. Free tier available.">
-<meta name="keywords" content="electronics component inventory lab parts management"><meta property="og:title" content="VoltVault"><meta property="og:description" content="Every resistor, board and cable in your lab — findable in seconds."><meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#1d4ed8'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>V</text></svg>">
-<style>:root{--c:#1d4ed8;--a:#22d3ee}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#111827;background:#f8fafc}header{background:var(--c);color:#fff;padding:56px 20px} .wrap{max-width:1080px;margin:auto;padding:0 20px} .logo{display:flex;gap:12px;align-items:center;font-weight:800;font-size:22px} .mark{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--c);display:grid;place-items:center;font-size:26px} h1{font-size:clamp(32px,6vw,56px);line-height:1.05;margin:28px 0 12px} .sub{font-size:19px;opacity:.92;max-width:680px} .btn{background:var(--a);color:#111;border:0;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer} .btn2{background:#fff;color:var(--c)} section{padding:48px 0} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px} .card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px} .price{font-size:34px;font-weight:800} input,select{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:9px;margin:6px 0} table{width:100%;border-collapse:collapse;background:#fff} th,td{text-align:left;padding:11px;border-bottom:1px solid #eee} .row{display:flex;gap:10px;flex-wrap:wrap} .small{color:#6b7280;font-size:14px} footer{background:#0f172a;color:#cbd5e1;padding:32px 0} a{color:inherit} details{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:8px 0} .hidden{display:none} @media(max-width:640px){td,th{padding:8px;font-size:14px}}</style></head>
-<body><header><div class="wrap"><div class="logo"><span class="mark">V</span>VoltVault</div>
-<h1>Every resistor, board and cable in your lab — findable in seconds.</h1><p class="sub">Built for electronics labs & repair shops. Start free, set up in minutes, upgrade when you grow.</p>
-<div class="row"><button class="btn" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">Try the live demo</button><button class="btn btn2" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">See pricing</button></div></div></header>
+<meta name="keywords" content="electronics component inventory lab parts management drawer tracking"><meta property="og:title" content="VoltVault"><meta property="og:description" content="Every resistor, board and cable in your lab — findable in seconds."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2711%27%20fill%3D%27%230b1e4b%27/%3E%3Cpath%20d%3D%22M24%204%2041%2014v20L24%2044%207%2034V14Z%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M27%2010%2016%2027h7l-3%2011%2012-18h-7Z%22%20fill%3D%22%2322d3ee%22/%3E%3C/svg%3E">
+<style>:root{--c:#1e40af;--c2:#0b1e4b;--a:#22d3ee;--bg:#eef3ff;--font:'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font);color:#17202b;background:var(--bg);line-height:1.55}
+body.dark{--bg:#0d1117;color:#e6edf3}body.dark .card,body.dark details,body.dark .panel{background:#161b22;border-color:#2a3442;color:#e6edf3}body.dark input,body.dark select{background:#0d1117;color:#e6edf3;border-color:#334155}body.dark .small{color:#94a3b8}body.dark th{background:#1c2430}body.dark td{border-color:#26303d}
+.wrap{max-width:1160px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--c2) 88%,transparent);color:#fff}
+.navin{display:flex;align-items:center;gap:18px;padding:13px 20px;max-width:1160px;margin:auto}
+.logo{display:flex;gap:11px;align-items:center;font-weight:900;font-size:21px;letter-spacing:-.02em}
+.logomark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--c),var(--c2));display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35);flex:none}
+.logomark svg{width:30px;height:30px}
+.navlinks{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:14.5px}.navlinks a{color:#fff;text-decoration:none;opacity:.88}.navlinks a:hover{opacity:1}
+.iconbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:9px;padding:7px 11px;cursor:pointer}
+header{background:radial-gradient(900px 480px at 85% -10%,color-mix(in srgb,var(--a) 55%,transparent),transparent 60%),radial-gradient(700px 420px at -10% 110%,color-mix(in srgb,var(--c) 80%,transparent),transparent 60%),linear-gradient(150deg,var(--c2),var(--c));color:#fff;padding:64px 0 76px;overflow:hidden}
+.herogrid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);padding:6px 13px;border-radius:999px;font-size:13px;font-weight:700}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.04;letter-spacing:-.03em;margin:20px 0 14px}
+.sub{font-size:18.5px;opacity:.93;max-width:560px}
+.btn{background:var(--a);color:#141414;border:0;padding:13px 23px;border-radius:12px;font-weight:800;cursor:pointer;font-size:15.5px;box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn2{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none}
+.btnsm{padding:8px 14px;font-size:13.5px;border-radius:9px}.btnghost{background:transparent;color:var(--c);border:1.5px solid var(--c);box-shadow:none}body.dark .btnghost{color:var(--a);border-color:var(--a)}
+.row{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.herostats{display:flex;gap:30px;margin-top:34px;flex-wrap:wrap}.herostats b{font-size:24px;display:block}.herostats span{font-size:13px;opacity:.85}
+.preview{background:rgba(255,255,255,.97);color:#17202b;border-radius:20px;padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.4);transform:rotate(1.2deg)}
+.preview h4{margin:0 0 4px;font-size:15px}.pvkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.pvkpi{background:var(--bg);border-radius:12px;padding:11px}.pvkpi b{font-size:19px;display:block}.pvkpi span{font-size:11.5px;color:#64748b}
+.pvbars{display:flex;align-items:flex-end;gap:8px;height:92px;padding-top:8px}.pvbars i{flex:1;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--a),var(--c))}
+section{padding:58px 0}h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.025em;margin:0 0 8px}.lead{color:#5b6b7c;max-width:640px;margin:0 0 28px}body.dark .lead{color:#94a3b8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e3e9f0;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(15,23,42,.05)}
+.card .ic{width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--c) 13%,#fff);display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+.small{color:#64748b;font-size:14px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:s}
+.step{background:linear-gradient(160deg,var(--c2),var(--c));color:#fff;border-radius:18px;padding:24px}.step b.num{font-size:34px;color:var(--a)}
+.panel{background:#fff;border:1px solid #e3e9f0;border-radius:20px;padding:22px;box-shadow:0 10px 34px rgba(15,23,42,.07)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
+.kpi{border-radius:16px;padding:18px;color:#fff;background:linear-gradient(145deg,var(--c),var(--c2));position:relative;overflow:hidden}
+.kpi:nth-child(2){background:linear-gradient(145deg,color-mix(in srgb,var(--c) 55%,#000),var(--c))}
+.kpi:nth-child(3){background:linear-gradient(145deg,var(--a),color-mix(in srgb,var(--a) 55%,#7c2d12));color:#1a1205}
+.kpi:nth-child(4){background:linear-gradient(145deg,#b91c1c,#7f1d1d)}
+.kpi b{font-size:30px;display:block;letter-spacing:-.02em}.kpi span{font-size:13px;opacity:.92;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.charts{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin:16px 0}
+.barrow{display:grid;grid-template-columns:110px 1fr 42px;gap:10px;align-items:center;margin:9px 0;font-size:13.5px}
+.bartrack{height:16px;background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:99px;overflow:hidden}.barfill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c),var(--a));transition:width .5s}
+.legend{font-size:13.5px}.legend div{display:flex;gap:9px;align-items:center;margin:7px 0}.dot{width:12px;height:12px;border-radius:4px;flex:none}
+label{font-size:13px;font-weight:700;display:block;margin:8px 0 3px}
+input,select{width:100%;padding:11px 12px;border:1.5px solid #d5dde6;border-radius:10px;font:inherit;font-size:14.5px;background:#fff}
+input:focus,select:focus{outline:2px solid var(--a);border-color:transparent}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 14px}
+.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin:16px 0}
+table{width:100%;border-collapse:collapse}th{text-align:left;padding:11px 12px;background:color-mix(in srgb,var(--c) 9%,#fff);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+td{padding:11px 12px;border-bottom:1px solid #edf1f5;font-size:14.5px;vertical-align:middle}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:800;background:#e2e8f0;color:#334155}
+.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}.pill.bad{background:#fee2e2;color:#991b1b}.pill.info{background:#dbeafe;color:#1e40af}
+.mini{height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden;min-width:80px;margin-top:5px}.mini i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--a))}
+.act{background:none;border:1.5px solid #d5dde6;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px;font-weight:700;color:inherit}.act:hover{border-color:var(--c);color:var(--c)}
+.price{font-size:38px;font-weight:900;letter-spacing:-.03em}
+.pop{border:2.5px solid var(--a);position:relative;transform:translateY(-6px)}.poptag{position:absolute;top:-14px;left:20px;background:var(--a);color:#141414;font-weight:900;font-size:12px;padding:4px 12px;border-radius:999px}
+details{background:#fff;border:1px solid #e3e9f0;border-radius:14px;padding:16px 18px;margin:9px 0}summary{font-weight:800;cursor:pointer}
+footer{background:var(--c2);color:#cbd5e1;padding:40px 0}footer a{color:#fff}
+.hidden{display:none!important}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,80px);background:#111827;color:#fff;padding:13px 22px;border-radius:13px;font-weight:700;transition:transform .3s;z-index:99;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.toast.show{transform:translate(-50%,0)}
+.activity{font-size:13.5px}.activity div{padding:7px 0;border-bottom:1px dashed #e2e8f0}
+@media(max-width:860px){.herogrid,.charts{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr 1fr}.navlinks a{display:none}.preview{transform:none}}
+@media(max-width:560px){.toolbar{grid-template-columns:1fr}td,th{padding:8px;font-size:13px}.herostats{gap:18px}}
+</style></head>
+<body>
+<nav><div class="navin"><div class="logo"><span class="logomark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 41 14v20L24 44 7 34V14Z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><path d="M27 10 16 27h7l-3 11 12-18h-7Z" fill="#22d3ee"/></svg></span>VoltVault</div>
+<div class="navlinks"><a href="#features">Features</a><a href="#app">Live demo</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+<button class="iconbtn" onclick="toggleDark()" aria-label="Toggle dark mode">🌙</button>
+<button class="btn btnsm" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">Try free</button></div></div></nav>
 
-<section><div class="wrap"><h2>Why VoltVault?</h2><div class="grid"><div class="card"><b>Component catalogue</b><p class="small">Included from day one, no setup project needed.</p></div><div class="card"><b>Drawer locations</b><p class="small">Included from day one, no setup project needed.</p></div><div class="card"><b>Low-stock warnings</b><p class="small">Included from day one, no setup project needed.</p></div><div class="card"><b>BOM-ready export</b><p class="small">Included from day one, no setup project needed.</p></div></div>
-<h2 style="margin-top:36px">How it works</h2><div class="grid"><div class="card"><b>1. Create your workspace</b><p class="small">Sign in to the demo below — your data stays in your browser for this MVP.</p></div><div class="card"><b>2. Add your components</b><p class="small">Use the form, search instantly, edit or delete any record.</p></div><div class="card"><b>3. Export anytime</b><p class="small">One-click CSV export. Your data is never locked in.</p></div></div></div></section>
+<header><div class="wrap herogrid"><div>
+<span class="badge">✦ Built for electronics labs & repair shops</span>
+<h1>Every resistor, board and cable in your lab — findable in seconds.</h1><p class="sub">Stop buying parts you already own. Search the drawer before you search the store.</p>
+<div class="row" style="margin-top:24px"><button class="btn" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">Try the live demo →</button>
+<button class="btn btn2" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">See pricing</button></div>
+<div class="herostats"><div><b>2 min</b><span>to set up</span></div><div><b>$0</b><span>free tier, no card</span></div><div><b>CSV</b><span>import &amp; export</span></div><div><b>100%</b><span>your data, exportable</span></div></div>
+</div>
+<div class="preview" aria-hidden="true"><h4>VoltVault dashboard</h4><span class="small">Live preview of the demo below</span>
+<div class="pvkpis"><div class="pvkpi"><b>8</b><span>Components</span></div><div class="pvkpi"><b>Live</b><span>Units in lab</span></div><div class="pvkpi"><b>Auto</b><span>Running low</span></div></div>
+<div class="pvbars"><i style="height:38%"></i><i style="height:55%"></i><i style="height:44%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:88%"></i><i style="height:76%"></i><i style="height:100%"></i></div><p class="small" style="margin:10px 0 0">Charts, filters and alerts update the moment you add a record.</p></div>
+</div></header>
 
-<section id="app" style="background:#eef2f7"><div class="wrap"><h2>VoltVault app — live demo</h2>
-<div class="card" id="authBox"><b>Demo sign-in</b><p class="small">Any email + password (stored only in your browser, demo only — never use a real password).</p>
-<input id="email" type="email" placeholder="you@company.com"><input id="pass" type="password" placeholder="Password"><button class="btn" onclick="login()">Sign in</button> <span id="authMsg" class="small"></span></div>
-<div id="workspace" class="hidden"><p>Signed in as <b id="who"></b> <button onclick="logout()">Sign out</button></p>
-<div class="card"><b>Add Component</b><input id="f0" placeholder="Name"><input id="f1" placeholder="Part No."><input id="f2" placeholder="Stock"><input id="f3" placeholder="Drawer"><button class="btn" onclick="addItem()">Add Component</button> <span id="msg" class="small"></span></div>
-<p><input id="q" placeholder="Search…" oninput="render()"></p>
-<div style="overflow:auto"><table><thead><tr><th>Name</th><th>Part No.</th><th>Stock</th><th>Drawer</th><th>Actions</th></tr></thead><tbody id="tbody"></tbody></table></div>
-<p><button class="btn" onclick="exportCSV()">Export CSV</button> <span class="small" id="count"></span></p></div></div></section>
+<section id="features"><div class="wrap"><h2>Why VoltVault?</h2><p class="lead">Everything electronics labs & repair shops need day to day — nothing they have to hire a consultant to switch on.</p>
+<div class="grid"><div class="card"><div class="ic">⚡</div><b>Drawer-level findability</b><p class="small">Every component pinned to a drawer, box or shelf — found in seconds, not after lunch.</p></div><div class="card"><div class="ic">📍</div><b>Minimum-qty alerts</b><p class="small">Set a floor per part; the vault flags anything running thin before a build stalls.</p></div><div class="card"><div class="ic">🔎</div><b>Part-number search</b><p class="small">Search by value, package or part number across the whole lab at once.</p></div><div class="card"><div class="ic">📊</div><b>Lab value at a glance</b><p class="small">What your component stock is worth, updated with every entry.</p></div><div class="card"><div class="ic">🧩</div><b>Reserved vs available</b><p class="small">Mark parts reserved for a build so nobody designs around stock that is spoken for.</p></div><div class="card"><div class="ic">⬇️</div><b>CSV in, CSV out</b><p class="small">Import a supplier BOM, export a shopping list. No lock-in, ever.</p></div></div>
+<h2 style="margin-top:48px">How it works</h2><div class="steps" style="margin-top:20px">
+<div class="step"><b class="num">1</b><h3>Create your workspace</h3><p>Sign in to the demo below — in this MVP your data stays in your browser.</p></div>
+<div class="step"><b class="num">2</b><h3>Add your records</h3><p>Use the form or import a CSV. Search, filter, sort and edit instantly.</p></div>
+<div class="step"><b class="num">3</b><h3>Watch the dashboard</h3><p>KPIs, charts and alerts recalculate with every change. Export anytime.</p></div></div>
+</div></section>
 
-<section id="pricing"><div class="wrap"><h2>Pricing</h2><div class="grid"><div class="card"><b>Free</b><div class="price">$0<span class="small">/mo</span></div><p class="small">Demo workspace, CSV export</p></div><div class="card"><b>Starter</b><div class="price">$39<span class="small">/mo</span></div><p class="small">Hosted workspace, support, higher limits</p></div><div class="card"><b>Pro</b><div class="price">$89<span class="small">/mo</span></div><p class="small">Hosted workspace, support, higher limits</p></div><div class="card"><b>Business</b><div class="price">$199<span class="small">/mo</span></div><p class="small">Hosted workspace, support, higher limits</p></div></div><p class="small">Free tier first. Paid plans are planned pricing for launch — no payment is taken on this demo.</p></div></section>
+<section id="app" style="padding-top:10px"><div class="wrap"><h2>VoltVault app — live demo</h2>
+<p class="lead">A working MVP, not a screenshot. Sign in, add records, break things, export them.</p>
+<div class="panel" id="authBox"><b>Demo sign-in</b><p class="small">Any email + password (stored only in your browser, demo only — never use a real password).</p>
+<div class="formgrid"><div><label for="email">Email</label><input id="email" type="email" placeholder="you@company.com"></div>
+<div><label for="pass">Password</label><input id="pass" type="password" placeholder="Password"></div></div>
+<p class="row"><button class="btn" onclick="login()">Sign in →</button><span id="authMsg" class="small"></span></p></div>
 
-<section><div class="wrap"><h2>FAQ</h2>
-<details><summary>Is this a real product?</summary><p>This is a functional MVP demo. Records you add are saved in your browser (localStorage). Hosted multi-user version is the next step.</p></details>
-<details><summary>Can I export my data?</summary><p>Yes — CSV export is built in, on every plan.</p></details>
-<details><summary>Who is it for?</summary><p>Electronics labs & repair shops who want a simple tool without enterprise complexity or pricing.</p></details>
+<div id="workspace" class="hidden">
+<div class="row" style="justify-content:space-between"><p>Signed in as <b id="who"></b></p>
+<div class="row"><button class="act" onclick="window.print()">🖨 Print report</button><button class="act" onclick="resetDemo()">Reset demo data</button><button class="act" onclick="logout()">Sign out</button></div></div>
+<div class="kpis"><div class="kpi"><span id="kpil0"></span><b id="kpi0">–</b></div><div class="kpi"><span id="kpil1"></span><b id="kpi1">–</b></div><div class="kpi"><span id="kpil2"></span><b id="kpi2">–</b></div><div class="kpi"><span id="kpil3"></span><b id="kpi3">–</b></div></div>
+<div class="panel" id="insight" style="margin-bottom:16px"></div>
+<div class="charts"><div class="panel"><b>Records by category</b><div id="barchart" style="margin-top:12px"></div></div>
+<div class="panel"><b>Status breakdown</b><div class="row" style="margin-top:10px;align-items:center"><div id="donut"></div><div class="legend" id="legend"></div></div></div></div>
+
+<div class="panel" id="formCard"><b>Add component</b><div class="formgrid"><div><label for="f0">Component</label><input id="f0" type="text" placeholder="Component"></div><div><label for="f1">Part number</label><input id="f1" type="text" placeholder="Part number"></div><div><label for="f2">Category</label><select id="f2"><option>Resistors</option><option>Capacitors</option><option>ICs</option><option>Boards</option><option>Cables</option><option>Sensors</option><option>Power</option></select></div><div><label for="f3">Qty</label><input id="f3" type="number" placeholder="Qty" step="any" min="0"></div><div><label for="f4">Min qty</label><input id="f4" type="number" placeholder="Min qty" step="any" min="0"></div><div><label for="f5">Drawer / location</label><input id="f5" type="text" placeholder="Drawer / location"></div><div><label for="f6">Unit cost ($)</label><input id="f6" type="number" placeholder="Unit cost ($)" step="any" min="0"></div><div><label for="f7">Status</label><select id="f7"><option>Available</option><option>Low</option><option>Reserved</option><option>Ordered</option></select></div></div>
+<p class="row" style="margin-top:14px"><button class="btn" id="submitBtn" onclick="submitItem()">Add component</button><span id="msg" class="small"></span></p></div>
+
+<div class="toolbar">
+<div><label for="q">Search</label><input id="q" placeholder="Search everything…" oninput="render()"></div>
+<div><label for="fcat">Category</label><select id="fcat" onchange="render()"></select></div>
+<div><label for="fstatus">Status</label><select id="fstatus" onchange="render()"></select></div>
+<div><label for="fsort">Sort by</label><select id="fsort" onchange="render()"><option value="">Newest first</option><option value="name">Name A–Z</option><option value="num-desc">Quantity / value ↓</option><option value="num-asc">Quantity / value ↑</option><option value="date">Date</option></select></div>
+</div>
+<label class="row" style="font-weight:700"><input type="checkbox" id="falert" onchange="render()" style="width:auto"> ⚠️ Alerts only — running low</label>
+
+<div class="panel" style="padding:6px 10px;overflow:auto;margin-top:14px"><table><thead><tr><th></th><th>Component</th><th>Part number</th><th>Category</th><th>Qty</th><th>Min qty</th><th>Drawer / location</th><th>Unit cost ($)</th><th>Status</th><th>Actions</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<p class="row" style="margin-top:16px"><button class="btn btnsm" onclick="exportCSV()">⬇ Export CSV</button>
+<button class="btn btnsm btnghost" onclick="exportSelected()">Export selected</button>
+<button class="btn btnsm btnghost" onclick="bulkDelete()">Delete selected</button>
+<label class="btn btnsm btnghost" style="cursor:pointer;margin:0">⬆ Import CSV<input type="file" accept=".csv" class="hidden" onchange="importCSV(event)"></label>
+<span class="small" id="count"></span></p>
+
+<div class="panel" style="margin-top:16px"><b>Recent activity</b><div class="activity" id="activity" style="margin-top:8px"></div></div>
+</div></div></section>
+
+<section id="pricing"><div class="wrap"><h2>Pricing</h2><p class="lead">Start free. Upgrade when VoltVault is saving you real time every week.</p>
+<div class="grid"><div class="card"><b>Free</b><div class="price">$0<span class="small">/mo</span></div><p class="small">Live demo workspace, all core features, CSV export</p><button class="btn btnsm btnghost" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">Start free</button></div><div class="card"><b>Starter</b><div class="price">$39<span class="small">/mo</span></div><p class="small">Hosted workspace, email support, higher limits</p><button class="btn btnsm btnghost" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">Try the demo first</button></div><div class="card pop"><span class="poptag">MOST POPULAR</span><b>Pro</b><div class="price">$89<span class="small">/mo</span></div><p class="small">Everything in Starter, priority support, team seats</p><button class="btn btnsm" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">Try the demo first</button></div><div class="card"><b>Business</b><div class="price">$199<span class="small">/mo</span></div><p class="small">Everything in Pro, onboarding help, custom limits</p><button class="btn btnsm btnghost" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">Try the demo first</button></div></div><p class="small" style="margin-top:16px">Free tier first. Paid plans are planned pricing for launch — no payment is taken on this demo.</p></div></section>
+
+<section id="faq"><div class="wrap"><h2>FAQ</h2>
+<details><summary>Is this a real product?</summary><p>This is a functional MVP demo. Records you add are saved in your browser (localStorage). A hosted multi-user version is the next step.</p></details>
+<details><summary>Can I import and export my data?</summary><p>Yes — CSV import and export are built in, on every plan, including selected-rows export.</p></details>
+<details><summary>Who is it for?</summary><p>Electronics labs & repair shops who want a focused tool without enterprise complexity or pricing.</p></details>
 <details><summary>How do I get support?</summary><p>Contact: hello@voltvault.example — replace with your real support email before launch.</p></details></div></section>
 
 <section id="legal"><div class="wrap"><h2>Privacy Policy</h2><p class="small">This demo stores data only in your browser's localStorage. No data is sent to a server, no analytics, no cookies. Clear your browser storage to delete everything. Before a commercial launch, replace this with a full policy naming your company, data processor and retention period.</p>
 <h2>Terms of Service</h2><p class="small">Provided "as is" as a demo without warranty. Do not store sensitive or production data in this demo. Paid plans, SLAs and liability terms will be published before any payment is accepted.</p>
 <h2>Licence &amp; attribution</h2><p class="small">VoltVault is an original MVP inspired by the problem space of <a href="https://github.com/Part-DB/Part-DB-server">Part-DB</a> (AGPL-3.0). It does not contain Part-DB source code, branding or assets. If you later fork Part-DB code, you must comply with its AGPL-3.0 licence, including notices, and for AGPL offering corresponding source to network users.</p></div></section>
 
-<footer><div class="wrap"><b>VoltVault</b> — Every resistor, board and cable in your lab — findable in seconds.<br><span class="small">© 2026 VoltVault. Contact hello@voltvault.example · <a href="#legal">Privacy &amp; Terms</a> · <a href="#pricing">Pricing</a></span></div></footer>
+<footer><div class="wrap"><div class="logo" style="margin-bottom:10px"><span class="logomark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 41 14v20L24 44 7 34V14Z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><path d="M27 10 16 27h7l-3 11 12-18h-7Z" fill="#22d3ee"/></svg></span>VoltVault</div>
+Every resistor, board and cable in your lab — findable in seconds.<br><span class="small">© 2026 VoltVault. Contact hello@voltvault.example · <a href="#legal">Privacy &amp; Terms</a> · <a href="#pricing">Pricing</a> · <a href="#app">Live demo</a></span></div></footer>
+<div class="toast" id="toast"></div>
 <script>
-const KEY='voltvault_v1',FIELDS=["Name", "Part No.", "Stock", "Drawer"],SEED=[["Resistor 10k\u03a9 0805", "RC0805-10K", "850", "D-04"], ["ESP32-WROOM-32", "ESP32-W32", "24", "D-11"], ["USB-C Connector", "USB-C-16P", "60", "D-07"]];
-let items=JSON.parse(localStorage.getItem(KEY)||'null')||SEED.map((r,i)=>({id:Date.now()+i,v:r}));
-function save(){localStorage.setItem(KEY,JSON.stringify(items))}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function login(){const e=document.getElementById('email').value.trim(),p=document.getElementById('pass').value;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)||p.length<4){document.getElementById('authMsg').textContent='Enter a valid email and 4+ character password.';return}localStorage.setItem(KEY+'_user',e);show()}
+const CFG={"slug": "voltvault", "name": "VoltVault", "fields": [{"label": "Component", "type": "text", "ph": "Component"}, {"label": "Part number", "type": "text", "ph": "Part number"}, {"label": "Category", "type": "select", "ph": "Category", "options": ["Resistors", "Capacitors", "ICs", "Boards", "Cables", "Sensors", "Power"]}, {"label": "Qty", "type": "number", "ph": "Qty"}, {"label": "Min qty", "type": "number", "ph": "Min qty"}, {"label": "Drawer / location", "type": "text", "ph": "Drawer / location"}, {"label": "Unit cost ($)", "type": "number", "ph": "Unit cost ($)"}, {"label": "Status", "type": "select", "ph": "Status", "options": ["Available", "Low", "Reserved", "Ordered"]}], "cat": 2, "status": 7, "qty": 3, "minq": 4, "price": 6, "kpis": ["Components", "Units in lab", "Lab stock value", "Running low"], "seed": [["Resistor 10k\u03a9 0805", "RC0805-10K", "Resistors", "850", "200", "Drawer R1", "0.02", "Available"], ["Capacitor 100nF 0805", "CC0805-100N", "Capacitors", "620", "200", "Drawer C1", "0.03", "Available"], ["ESP32-WROOM-32", "ESP32-WROOM", "Boards", "14", "10", "Box B2", "4.80", "Available"], ["LM7805 Regulator", "LM7805", "Power", "9", "20", "Drawer P1", "0.45", "Low"], ["DHT22 Sensor", "DHT22", "Sensors", "23", "10", "Box S1", "3.90", "Available"], ["USB-C Cable 1m", "CBL-USBC-1M", "Cables", "31", "10", "Hook H3", "2.60", "Available"], ["ATmega328P", "ATMEGA328P", "ICs", "6", "10", "Drawer I2", "2.10", "Reserved"], ["18650 Cell 2600mAh", "BAT-18650", "Power", "40", "20", "Box P4", "3.40", "Available"]], "add": "Add component"},KEY=CFG.slug+'_v2';
+let items,activity;
+try{items=JSON.parse(localStorage.getItem(KEY))||null}catch(e){items=null}
+if(!items){items=CFG.seed.map((r,i)=>({id:Date.now()+i,v:r.slice()}))}
+try{activity=JSON.parse(localStorage.getItem(KEY+'_act'))||[]}catch(e){activity=[]}
+let editId=null;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(items));localStorage.setItem(KEY+'_act',JSON.stringify(activity.slice(0,30)))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function log(m){activity.unshift(new Date().toLocaleString()+' — '+m);save();renderActivity()}
+function num(v){const n=parseFloat(v);return isNaN(n)?0:n}
+function isAlert(x){if(CFG.minq!=null)return num(x.v[CFG.qty])<=num(x.v[CFG.minq]);
+ if(CFG.slug==='slotforge')return x.v[CFG.status]==='Pending';
+ if(CFG.slug==='booklocally')return['Booked','No-show'].includes(x.v[CFG.status]);
+ if(CFG.slug==='auditready')return x.v[CFG.status]==='Blocked';return false}
+function statusOf(x){if(CFG.status!=null)return x.v[CFG.status];return isAlert(x)?'Needs reorder':'In stock'}
+function pillClass(s){s=String(s).toLowerCase();if(/done|confirmed|available|in stock|completed/.test(s))return'ok';if(/pending|booked|progress|low|reorder|ordered|reserved/.test(s))return'warn';if(/blocked|cancel|no-show/.test(s))return'bad';return'info'}
+function login(){const e=$('email').value.trim(),p=$('pass').value;
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)||p.length<4){$('authMsg').textContent='Enter a valid email and a 4+ character password.';return}
+ localStorage.setItem(KEY+'_user',e);show();toast('Welcome to '+CFG.name+' 👋')}
 function logout(){localStorage.removeItem(KEY+'_user');show()}
-function show(){const u=localStorage.getItem(KEY+'_user');document.getElementById('authBox').classList.toggle('hidden',!!u);document.getElementById('workspace').classList.toggle('hidden',!u);if(u){document.getElementById('who').textContent=u;render()}}
-function addItem(){const v=FIELDS.map((f,i)=>document.getElementById('f'+i).value.trim());if(v.some(x=>!x)){document.getElementById('msg').textContent='Fill all fields.';return}items.unshift({id:Date.now(),v});save();FIELDS.forEach((f,i)=>document.getElementById('f'+i).value='');document.getElementById('msg').textContent='Added ✓';render()}
-function del(id){items=items.filter(x=>x.id!==id);save();render()}
-function edit(id){const it=items.find(x=>x.id===id);FIELDS.forEach((f,i)=>document.getElementById('f'+i).value=it.v[i]);del(id);document.getElementById('msg').textContent='Editing — change and click Add.'}
-function render(){const q=document.getElementById('q').value.toLowerCase();const rows=items.filter(x=>x.v.join(' ').toLowerCase().includes(q));document.getElementById('tbody').innerHTML=rows.map(x=>'<tr>'+x.v.map(c=>'<td>'+esc(c)+'</td>').join('')+'<td><button onclick="edit('+x.id+')">Edit</button> <button onclick="del('+x.id+')">Delete</button></td></tr>').join('')||'<tr><td colspan="9">No records yet.</td></tr>';document.getElementById('count').textContent=rows.length+' record(s)'}
-function exportCSV(){const csv=[FIELDS.join(',')].concat(items.map(x=>x.v.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(','))).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='voltvault.csv';a.click()}
+function show(){const u=localStorage.getItem(KEY+'_user');$('authBox').classList.toggle('hidden',!!u);$('workspace').classList.toggle('hidden',!u);
+ if(u){$('who').textContent=u;buildFilters();render();renderActivity()}}
+function buildFilters(){const cats=[...new Set(items.map(x=>x.v[CFG.cat]))].sort();
+ $('fcat').innerHTML='<option value="">All categories</option>'+cats.map(c=>'<option>'+esc(c)+'</option>').join('');
+ const sts=[...new Set(items.map(statusOf))].sort();
+ $('fstatus').innerHTML='<option value="">All statuses</option>'+sts.map(c=>'<option>'+esc(c)+'</option>').join('')}
+function filtered(){const q=$('q').value.toLowerCase(),c=$('fcat').value,s=$('fstatus').value,sort=$('fsort').value,al=$('falert').checked;
+ let rows=items.filter(x=>(!q||x.v.join(' ').toLowerCase().includes(q))&&(!c||x.v[CFG.cat]===c)&&(!s||statusOf(x)===s)&&(!al||isAlert(x)));
+ if(sort==='name')rows.sort((a,b)=>a.v[0].localeCompare(b.v[0]));
+ if(sort==='num-desc'&&CFG.qty!=null)rows.sort((a,b)=>num(b.v[CFG.qty])-num(a.v[CFG.qty]));
+ if(sort==='num-asc'&&CFG.qty!=null)rows.sort((a,b)=>num(a.v[CFG.qty])-num(b.v[CFG.qty]));
+ if(sort==='date')rows.sort((a,b)=>String(a.v[3]).localeCompare(String(b.v[3])));
+ return rows}
+function kpis(){let v=[items.length,0,0,items.filter(isAlert).length];
+ if(CFG.slug==='stockforge'||CFG.slug==='voltvault'){v[1]=items.reduce((s,x)=>s+num(x.v[CFG.qty]),0);
+  v[2]='$'+items.reduce((s,x)=>s+num(x.v[CFG.qty])*num(x.v[CFG.price]),0).toLocaleString(undefined,{maximumFractionDigits:0})}
+ if(CFG.slug==='slotforge'){v[1]=items.filter(x=>x.v[CFG.status]==='Confirmed').length;v[2]=items.reduce((s,x)=>s+num(x.v[CFG.qty]),0)}
+ if(CFG.slug==='booklocally'){v[1]='$'+items.filter(x=>!['Cancelled','No-show'].includes(x.v[CFG.status])).reduce((s,x)=>s+num(x.v[CFG.price]),0).toLocaleString();
+  v[2]=items.filter(x=>x.v[CFG.status]==='Confirmed').length}
+ if(CFG.slug==='auditready'){v[1]=(items.length?Math.round(items.reduce((s,x)=>s+num(x.v[CFG.qty]),0)/items.length):0)+'%';
+  v[2]=items.filter(x=>x.v[CFG.status]==='Done').length}
+ return v}
+function charts(){const byCat={};items.forEach(x=>{byCat[x.v[CFG.cat]]=(byCat[x.v[CFG.cat]]||0)+1});
+ const max=Math.max(1,...Object.values(byCat));
+ $('barchart').innerHTML=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([k,n])=>
+  '<div class="barrow"><span>'+esc(k)+'</span><div class="bartrack"><div class="barfill" style="width:'+Math.round(n/max*100)+'%"></div></div><b>'+n+'</b></div>').join('')||'<p class="small">No data yet.</p>';
+ const bySt={};items.forEach(x=>{const s=statusOf(x);bySt[s]=(bySt[s]||0)+1});
+ const cols=['#16a34a','#f59e0b','#dc2626','#2563eb','#9333ea','#0891b2','#64748b'];
+ const tot=Math.max(1,items.length);let acc=0;const R=52,C=2*Math.PI*R;
+ let circles=Object.entries(bySt).map(([k,n],i)=>{const frac=n/tot;const el='<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="'+cols[i%cols.length]+'" stroke-width="22" stroke-dasharray="'+(frac*C)+' '+C+'" stroke-dashoffset="'+(-acc*C)+'" transform="rotate(-90 70 70)"/>';acc+=frac;return el}).join('');
+ $('donut').innerHTML='<svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="Status breakdown">'+circles+
+  '<text x="70" y="66" text-anchor="middle" font-size="24" font-weight="900" fill="currentColor">'+items.length+'</text>'+
+  '<text x="70" y="86" text-anchor="middle" font-size="11" fill="#64748b">records</text></svg>';
+ $('legend').innerHTML=Object.entries(bySt).map(([k,n],i)=>'<div><span class="dot" style="background:'+cols[i%cols.length]+'"></span>'+esc(k)+' — <b>'+n+'</b> ('+Math.round(n/tot*100)+'%)</div>').join('');
+ const top=Object.entries(byCat).sort((a,b)=>b[1]-a[1])[0];
+ $('insight').innerHTML=items.length?('💡 <b>Insight:</b> '+esc(top[0])+' is your biggest group ('+top[1]+' of '+items.length+'). '+
+  (items.filter(isAlert).length?('<b>'+items.filter(isAlert).length+'</b> record(s) need attention — tick “Alerts only” to see them.'):'Nothing needs attention right now. 🎉')):'Add your first record to see insights.'}
+function render(){const rows=filtered();const k=kpis();
+ CFG.kpis.forEach((label,i)=>{$('kpi'+i).textContent=k[i];$('kpil'+i).textContent=label});
+ charts();
+ $('tbody').innerHTML=rows.map(x=>{const st=statusOf(x);
+  let cells=x.v.map((c,i)=>{let extra='';
+   if(CFG.slug==='auditready'&&i===CFG.qty)extra='<div class="mini"><i style="width:'+Math.min(100,num(c))+'%"></i></div>';
+   if((CFG.slug==='stockforge'||CFG.slug==='voltvault')&&i===CFG.qty&&isAlert(x))extra=' ⚠️';
+   if(i===CFG.status)return'<td><span class="pill '+pillClass(c)+'">'+esc(c)+'</span></td>';
+   return'<td>'+esc(c)+extra+'</td>'}).join('');
+  if(CFG.status==null)cells+='<td><span class="pill '+pillClass(st)+'">'+esc(st)+'</span></td>';
+  return'<tr><td><input type="checkbox" class="sel" value="'+x.id+'" aria-label="Select row"></td>'+cells+
+  '<td style="white-space:nowrap"><button class="act" onclick="editItem('+x.id+')">Edit</button> <button class="act" onclick="dupItem('+x.id+')">Duplicate</button> <button class="act" onclick="delItem('+x.id+')">Delete</button></td></tr>'}).join('')
+  ||'<tr><td colspan="12" style="text-align:center;padding:28px">No records match. Clear filters or add one above.</td></tr>';
+ $('count').textContent='Showing '+rows.length+' of '+items.length+' record(s)'}
+function renderActivity(){$('activity').innerHTML=activity.slice(0,8).map(a=>'<div>'+esc(a)+'</div>').join('')||'<div>No activity yet — add a record.</div>'}
+function submitItem(){const v=CFG.fields.map((f,i)=>$('f'+i).value.trim());
+ if(v.some(x=>!x)){$('msg').textContent='Please fill every field.';return}
+ for(let i=0;i<CFG.fields.length;i++){if(CFG.fields[i].type==='number'&&isNaN(parseFloat(v[i]))){$('msg').textContent=CFG.fields[i].label+' must be a number.';return}}
+ if(editId){const it=items.find(x=>x.id===editId);it.v=v;log('Edited “'+v[0]+'”');toast('Saved ✓');editId=null;$('submitBtn').textContent=CFG.add}
+ else{items.unshift({id:Date.now(),v});log('Added “'+v[0]+'”');toast('Added ✓')}
+ save();CFG.fields.forEach((f,i)=>{if(f.type!=='select')$('f'+i).value=''});$('msg').textContent='';buildFilters();render()}
+function editItem(id){const it=items.find(x=>x.id===id);CFG.fields.forEach((f,i)=>$('f'+i).value=it.v[i]);editId=id;$('submitBtn').textContent='Save changes';$('formCard').scrollIntoView({behavior:'smooth'});toast('Editing “'+it.v[0]+'”')}
+function dupItem(id){const it=items.find(x=>x.id===id);const v=it.v.slice();v[0]=v[0]+' (copy)';items.unshift({id:Date.now(),v});save();log('Duplicated “'+it.v[0]+'”');buildFilters();render();toast('Duplicated ✓')}
+function delItem(id){const it=items.find(x=>x.id===id);if(!confirm('Delete “'+it.v[0]+'”?'))return;items=items.filter(x=>x.id!==id);save();log('Deleted “'+it.v[0]+'”');buildFilters();render();toast('Deleted')}
+function selectedIds(){return[...document.querySelectorAll('.sel:checked')].map(c=>+c.value)}
+function bulkDelete(){const ids=selectedIds();if(!ids.length){toast('Tick some rows first');return}
+ if(!confirm('Delete '+ids.length+' selected record(s)?'))return;items=items.filter(x=>!ids.includes(x.id));save();log('Bulk-deleted '+ids.length+' record(s)');buildFilters();render();toast('Deleted '+ids.length)}
+function toCSV(rows){const head=CFG.fields.map(f=>f.label);
+ return[head.join(',')].concat(rows.map(x=>x.v.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(','))).join('\n')}
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;a.click()}
+function exportCSV(){download(CFG.slug+'.csv',toCSV(items));log('Exported CSV ('+items.length+' records)');toast('CSV downloaded ⬇')}
+function exportSelected(){const ids=selectedIds();if(!ids.length){toast('Tick some rows first');return}download(CFG.slug+'-selected.csv',toCSV(items.filter(x=>ids.includes(x.id))));toast('Exported '+ids.length+' rows')}
+function importCSV(ev){const file=ev.target.files[0];if(!file)return;file.text().then(t=>{
+ const lines=t.trim().split(/\r?\n/).slice(1);let n=0;
+ lines.forEach(line=>{const cells=line.match(/("([^"]|"")*"|[^,]*)/g).filter((c,i,arr)=>i<arr.length-1||c!=='')
+  .map(c=>c.replace(/^"|"$/g,'').replace(/""/g,'"').trim());
+  if(cells.length>=CFG.fields.length&&cells[0]){items.unshift({id:Date.now()+n,v:cells.slice(0,CFG.fields.length)});n++}});
+ save();log('Imported '+n+' record(s) from CSV');buildFilters();render();toast('Imported '+n+' records ✓')})}
+function resetDemo(){if(!confirm('Reset to the sample data? Your changes will be cleared.'))return;
+ items=CFG.seed.map((r,i)=>({id:Date.now()+i,v:r.slice()}));activity=[];save();log('Demo data reset');buildFilters();render();toast('Demo reset')}
+function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem(KEY+'_dark',document.body.classList.contains('dark')?'1':'')}
+if(localStorage.getItem(KEY+'_dark'))document.body.classList.add('dark');
 show();
 </script></body></html>
